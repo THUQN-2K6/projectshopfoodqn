@@ -1,0 +1,126 @@
+.upperbody {
+    background-color: white;
+    padding: 22px;
+    text-align: center;
+    font-size: 24px;
+    color: #333;
+    margin-top: 40px;
+    height: 100%; 
+    
+}
+ h1 {
+        font-size: 50px;
+        margin-bottom: 40px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: -40px auto;
+            
+        }
+        .sideleft-side, .sideright-side {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 120px;
+            font-size: 20px;
+            color: #333;
+            align-items: center;
+            justify-content: center;
+            /* tăng chiều dọc khối, chỉnh giá trị theo ý muốn */
+        }
+        .sideleft-side{
+            margin-right: 100px;
+            margin-bottom: 250px;
+        }
+
+        .sideright-side{
+            margin-left: 100px;
+            margin-bottom: 230px;
+        }
+        .item {
+            text-align: center;
+        }
+
+        .item .icon {
+            width: 90px;
+            height: 80px;
+            margin: 0 auto 12px;
+            border: 1.5px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .item .icon svg {
+            width: 60px;
+            height: 60px;
+            stroke: #7cb342; /* màu xanh lá */
+            stroke-width: 2;
+            fill: none;
+        }
+        .item h3 {
+            margin: 8px 0;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .item p {
+            margin: 0;
+            color: #555;
+        }
+        .center-image {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: visible;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 140px;
+        }
+        .center-image img {
+            width: 500px;
+            height: 480px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .center-text {
+            position: absolute;
+            background: #ca3838;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #504633;
+            font-size: 24px;
+            font-family: 'Brush Script MT', cursive;
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            .sideleft-side, .sideright-side{
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                gap: 200px;
+                margin: 20px 0;
+            }
+            .item {
+                max-width: 150px;
+            }
+        }

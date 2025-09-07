@@ -1,0 +1,224 @@
+.product {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: rgb(236, 236, 237);
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fff;
+  color: #000;
+}
+
+/* App container */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px 80px;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 32px;
+  list-style-type: none; /* remove bullet points from ul */
+  user-select: none;
+}
+
+.tab-item {
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  padding-bottom: 10px;
+  cursor: pointer;
+  color: #333;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.tab-item.active {
+  color: #4c7629;
+  font-weight: 700;
+}
+
+.tab-item.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background-color: #7caf51;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Products grid */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cột */
+  grid-template-rows: repeat(2, auto);
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ==================== NHỮNG ĐIỂM CẦN SỬA ==================== */
+
+/* 1. SỬA PRODUCT-ITEM - Thêm transition cho min-height */
+.product-item {
+  box-shadow: 0 0 30px rgb(0 0 0 / 0.03);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: visible; /* Cho phép overlay hiển thị ra ngoài */
+  background-color: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 350px; /* Sử dụng height cố định thay vì min-height */
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1; /* Z-index thấp */
+}
+
+/* 2. SỬA HOVER - Thêm min-height để card mở rộng */
+.product-item:hover {
+  box-shadow: 0 5px 15px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px); /* THÊM transform để card nâng lên */
+   /* THÊM: Card mở rộng từ 350px -> 410px */
+}
+
+/* 3. SỬA H3 - Margin bottom để có khoảng cách hợp lý */
+.product-item h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 6px; /* ĐỔI từ -11px thành 8px */
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3f3e3e;
+  flex: 1; /* THÊM: Cho h3 chiếm không gian linh hoạt */
+}
+
+/* 4. THÊM WRAPPER CHO GIÁ - Đẩy giá xuống cuối */
+.product-item p {
+  margin-top: auto; /* THÊM: Đẩy giá xuống cuối */
+  padding: 0 8px 16px; /* THÊM: Padding cho đẹp */
+   color: #666;
+  flex: 1;
+}
+
+/* 5. SỬA OVERLAY - Thay đổi cách hoạt động */
+.product-item .overlay {
+  position: relative; /* ĐỔI từ absolute thành relative */
+  left: 0;
+  right: 0;
+  bottom: 0; /* XÓA bottom: 0 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 0px; /* ĐỔI: Bắt đầu từ 0px thay vì 50px */
+  background: #cef487;
+  opacity: 0;
+  transform: none; /* XÓA translateY */
+  transition: all 0.9s ease; /* TĂNG thời gian transition */
+  border-radius: 0 0 10px 10px; /* THÊM: Bo góc dưới */
+  overflow: hidden; /* THÊM: Ẩn nội dung khi height = 0 */
+}
+
+/* 6. SỬA HOVER OVERLAY - Mở rộng height thay vì transform */
+.product-item:hover .overlay {
+  opacity: 1;
+  height: 60px; /* ĐỔI: Mở rộng height từ 0px -> 60px */
+  transform: none; /* XÓA translateY(0) */
+}
+
+/* 7. SỬA OBJECT-FIT CHO HÌNH ẢNH */
+.product-item .product-image img {
+  max-height: 200px;
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* ĐỔI từ hidden thành cover */
+  border-radius: 4px 4px 0 0;
+}
+
+/* 8. SỬA PRICE STYLING - Sử dụng class thay vì inline style */
+.product-item .price {
+  color: #7caf51; /* ĐỔI thành màu xanh lá */
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+.product-item .old-price {
+  font-weight: 400;
+  font-size: 1rem;
+  text-decoration: line-through;
+  color: #999;
+}
+/* Nút trong overlay */
+.product-item .overlay button {
+  background: #fff;
+  color: #abb222;
+  border: 2px solid #a1bb2d;
+  padding: 10px 14px;
+  object-fit: contain;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-bottom: 5px;
+  transform: none; /* XÓA translateY */
+  transition: all 0.9s ease; /* TĂNG thời gian transition */
+  border-radius: 10px 10px 10px 10px; /* THÊM: Bo góc dưới */
+  overflow: hidden;
+}
+.product-item .overlay button:hover {
+  background: #636c54;
+  color : wheat
+}
+/* THÊM: Hiệu ứng hover cho ảnh */
+.product-item:hover .product-image img {
+  transform: scale(1.05);
+}
+/* ==================== CSS MỚI THÊM ==================== */
+
+/* 9. RESPONSIVE - Điều chỉnh grid cho mobile */
+@media (max-width: 768px) {
+  .product-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột trên mobile */
+  }
+
+  .product-item {
+    min-height: 320px;
+  }
+
+  .product-item:hover {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-list {
+    grid-template-columns: 1fr; /* 1 cột trên màn hình nhỏ */
+    gap: 16px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .tabs {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}

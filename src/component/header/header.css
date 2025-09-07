@@ -1,0 +1,89 @@
+.header {
+  background-color: white; /* nền đen như hình */
+  height: 50px;  
+  font-size: 14px;
+  padding: 5px 40px;
+  display: flex;
+  justify-content: flex-end;
+  border-bottom: 1px solid rgba(109, 37, 13, 0.3);
+}
+.header-left {
+  flex: 5;
+  display: block;
+  unicode-bidi: isolate;
+  display: flex;
+    gap: 20px;
+}
+
+.header-left > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(242, 247, 247);
+  text-decoration: none;
+}
+.header-left > a:hover {
+  color: rgb(221, 183, 88);
+  text-decoration: underline;
+}
+.header-right {
+  flex: 4;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;  
+  
+}
+.header-right > a {
+  color: rgb(242, 247, 247);
+  text-decoration: none;
+}
+.header-right > a:hover {
+  color: rgb(221, 183, 88);
+  text-decoration: underline;
+}
+.header-right > a.right {
+  margin-left: 20px;
+}
+/* Chỉ áp dụng cho icon trong thẻ a.item */
+.header-right > a.item i {
+  font-size: 20px;   /* chỉnh kích thước icon */
+  color: rgb(242, 247, 247);    /* màu icon */
+  transition: 0.3s;
+
+}
+
+.header-right > a.item:hover i {
+  color: rgb(221, 183, 88); /* đổi màu khi hover */
+  transform: scale(1.2);    /* phóng to icon khi hover */
+}
+
+.searchbar {
+ border: 1px solid #ccc;
+ display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  gap: 5px;
+  border-radius: 25px;
+  transition: 0.3s;
+  width: 500px;
+  height: 20px ;
+  margin-top: 10px;
+  
+}
+.searchbar:hover {
+  border-color: rgb(221, 183, 88);
+  box-shadow: 0 0 5px rgb(221, 183, 88);
+}
+.searchbar input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.01); /* trắng 30% */
+  color: white;
+ 
+} 
+ 
+.searchbar .text-white {
+  background-color: rgba(255, 255, 255, 0.2);
+}

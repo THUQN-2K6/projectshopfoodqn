@@ -1,0 +1,49 @@
+/* src/component/navbar/navbar.css */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: rgba(0,0,0,0.3); /* nền mờ để nổi bật trên ảnh */
+  color: #fff;
+  padding: 12px 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.navbar-logo {
+  width: 100px;
+  height: 80px;
+  background: url('/public/Gemini_Generated_Image_jj1sh8jj1sh8jj1s.png') center/cover no-repeat;
+  margin-left: 60px;
+  border-radius: 50%;
+  margin-bottom: 60px;
+}
+
+.navbar-links {
+flex: 6;
+margin-right: 130px;
+margin-bottom: 30px;
+ }
+.navbar-menu {
+ list-style: none;
+ display: flex;
+  gap: 40px;
+  justify-content: flex-end;
+  align-items: center; /* Đảm bảo các phần tử nằm ngang */
+  width: 100%; /* Đẩy các phần tử về bên phải */  
+}
+
+.navbar a {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 500;
+  transition: color 0.3s;
+  text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+}
+.navbar a:hover {
+  color: #f0c14b; /* Màu vàng nhạt khi hover */
+  
+}
